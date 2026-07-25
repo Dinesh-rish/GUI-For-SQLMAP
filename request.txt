@@ -1,0 +1,27 @@
+POST /login HTTP/1.1
+Host: 127.0.0.1:5001
+Content-Type: application/x-www-form-urlencoded
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64)
+
+csrf_token=cyber_token_998877&username=admin&password=admin123 
+
+
+Step 1: Set Your Target (Top Section)
+This is the vulnerable endpoint you actually want to attack.
+
+URL: http://127.0.0.1:5001/secure-data?id=1
+Method: GET
+Step 2: Configure Auto-Login (Sidebar Sidebar ⚙️)
+Click the "🔒 Auth Configuration" section to expand it. We need to tell the dashboard how to log in:
+
+Enable Auto-Login: Make sure the checkbox is Checked.
+Method (Dropdown): POST (Because the login form submits via POST).
+Login URL: http://127.0.0.1:5001/login-page
+(Note: It must be /login-page so the auto-login algorithm can read the form and extract the hidden CSRF token!)
+Login Fields:
+First box (User Field): username
+Second box (Pass Field): password
+(This tells the algorithm what the input box names are in the HTML code).
+Credentials:
+First box (Username): admin
+Second box (Password): admin123

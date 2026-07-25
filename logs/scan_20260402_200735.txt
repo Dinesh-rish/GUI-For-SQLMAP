@@ -1,0 +1,47 @@
+        ___
+       __H__
+ ___ ___[(]_____ ___ ___  {1.10.3.4#dev}
+|_ -| . [.]     | .'| . |
+|___|_  [.]_|_|_|__,|  _|
+      |_|V...       |_|   https://sqlmap.org
+
+[!] legal disclaimer: Usage of sqlmap for attacking targets without prior mutual consent is illegal. It is the end user's responsibility to obey all applicable local, state and federal laws. Developers assume no liability and are not responsible for any misuse or damage caused by this program
+
+[*] starting @ 20:07:36 /2026-04-02/
+
+[20:07:36] [INFO] fetched random HTTP User-Agent header value 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1.1 Safari/605.1.15' from file 'D:\sql-map\sqlmap\data\txt\user-agents.txt'
+[20:07:36] [WARNING] you've provided target URL without any GET parameters (e.g. 'http://www.site.com/article.php?id=1') and without providing any POST parameters through option '--data'
+do you want to try URI injections in the target URL itself? [Y/n/q] Y
+[20:07:36] [INFO] flushing session file
+[20:07:36] [INFO] testing connection to the target URL
+[20:07:36] [WARNING] the web server responded with an HTTP error code (400) which could interfere with the results of the tests
+[20:07:36] [INFO] checking if the target is protected by some kind of WAF/IPS
+[20:07:36] [INFO] testing if the target URL content is stable
+[20:07:37] [INFO] target URL content is stable
+[20:07:37] [INFO] testing if URI parameter '#1*' is dynamic
+[20:07:37] [INFO] URI parameter '#1*' appears to be dynamic
+[20:07:37] [WARNING] heuristic (basic) test shows that URI parameter '#1*' might not be injectable
+[20:07:37] [INFO] testing for SQL injection on URI parameter '#1*'
+[20:07:37] [INFO] testing 'AND boolean-based blind - WHERE or HAVING clause'
+[20:07:37] [INFO] testing 'Boolean-based blind - Parameter replace (original value)'
+[20:07:37] [INFO] testing 'MySQL >= 5.1 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (EXTRACTVALUE)'
+[20:07:37] [INFO] testing 'PostgreSQL AND error-based - WHERE or HAVING clause'
+[20:07:37] [INFO] testing 'Microsoft SQL Server/Sybase AND error-based - WHERE or HAVING clause (IN)'
+[20:07:37] [INFO] testing 'Oracle AND error-based - WHERE or HAVING clause (XMLType)'
+[20:07:37] [INFO] testing 'Generic inline queries'
+[20:07:37] [INFO] testing 'PostgreSQL > 8.1 stacked queries (comment)'
+[20:07:37] [INFO] testing 'Microsoft SQL Server/Sybase stacked queries (comment)'
+[20:07:37] [INFO] testing 'Oracle stacked queries (DBMS_PIPE.RECEIVE_MESSAGE - comment)'
+[20:07:37] [INFO] testing 'MySQL >= 5.0.12 AND time-based blind (query SLEEP)'
+[20:07:37] [INFO] testing 'PostgreSQL > 8.1 AND time-based blind'
+[20:07:37] [INFO] testing 'Microsoft SQL Server/Sybase time-based blind (IF)'
+[20:07:37] [INFO] testing 'Oracle AND time-based blind'
+it is recommended to perform only basic UNION tests if there is not at least one other (potential) technique found. Do you want to reduce the number of requests? [Y/n] Y
+[20:07:37] [INFO] testing 'Generic UNION query (NULL) - 1 to 10 columns'
+[20:07:37] [WARNING] URI parameter '#1*' does not seem to be injectable
+[20:07:37] [CRITICAL] all tested parameters do not appear to be injectable. Try to increase values for '--level'/'--risk' options if you wish to perform more tests. If you suspect that there is some kind of protection mechanism involved (e.g. WAF) maybe you could try to use option '--tamper' (e.g. '--tamper=space2comment')
+[20:07:37] [WARNING] HTTP error codes detected during run:
+400 (Bad Request) - 3 times, 404 (Not Found) - 73 times
+
+[*] ending @ 20:07:37 /2026-04-02/
+
